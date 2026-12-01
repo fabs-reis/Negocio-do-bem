@@ -44,7 +44,7 @@ describe("seed de demonstração", () => {
     executarSeed();
     const contas = await db.usuario.findMany({ orderBy: { email: "asc" } });
     expect(contas.map(({ nome, email, papel, telefone, googleId }) => ({ nome, email, papel, telefone, googleId }))).toEqual([
-      { nome: "Ana Lúcia Santos", email: "ana@exemplo.com", papel: "membro", telefone: null, googleId: null },
+      { nome: "Fulana Exemplo Teste", email: "ana@exemplo.com", papel: "membro", telefone: null, googleId: null },
       { nome: "Bia Fernandes", email: "bia@exemplo.com", papel: "membro", telefone: null, googleId: null },
       { nome: "Carla Moreira", email: "carla@exemplo.com", papel: "membro", telefone: null, googleId: null },
       { nome: "João Batista", email: "joao@exemplo.com", papel: "membro", telefone: null, googleId: null },

@@ -39,18 +39,18 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-const TELEFONE = "5511991488052";
+const TELEFONE = "5511912345678";
 
 const CLIENTE = "cliente.apps.googleusercontent.com";
 const SITE = "http://localhost:3000";
 
 function perfil(campos: Partial<PerfilGoogle> = {}): PerfilGoogle {
-  return { sub: "google-ana", email: "ana@gmail.com", emailVerificado: true, nome: "Ana Lúcia Santos", ...campos };
+  return { sub: "google-ana", email: "fulana@example.com", emailVerificado: true, nome: "Fulana Exemplo Teste", ...campos };
 }
 
 async function criarConta(campos: { email?: string; emailConfirmadoEm?: Date | null; googleId?: string } = {}) {
   const conta = await db.usuario.create({
-    data: { nome: "Ana de antes", email: "ana@gmail.com", senhaHash: "scrypt$senha-antiga", ...campos },
+    data: { nome: "Fulana de antes", email: "fulana@example.com", senhaHash: "scrypt$senha-antiga", ...campos },
   });
   await db.sessao.create({ data: { id: `sessao-${conta.id}`, usuarioId: conta.id, expiraEm: new Date(Date.now() + 60_000) } });
   return conta;
@@ -91,9 +91,9 @@ describe("contaDoGoogle", () => {
 
   it("sem conta com o e-mail, cria uma com o telefone, já confirmada e sem senha", async () => {
     const resultado = await contaDoGoogle(perfil(), TELEFONE);
-    const nova = await db.usuario.findUniqueOrThrow({ where: { email: "ana@gmail.com" } });
+    const nova = await db.usuario.findUniqueOrThrow({ where: { email: "fulana@example.com" } });
     expect(resultado).toEqual({ tipo: "entrou", usuarioId: nova.id });
-    expect(nova).toMatchObject({ nome: "Ana Lúcia Santos", googleId: "google-ana", telefone: TELEFONE, senhaHash: null, papel: "membro" });
+    expect(nova).toMatchObject({ nome: "Fulana Exemplo Teste", googleId: "google-ana", telefone: TELEFONE, senhaHash: null, papel: "membro" });
     expect(nova.emailConfirmadoEm).not.toBeNull();
   });
 
@@ -104,7 +104,7 @@ describe("contaDoGoogle", () => {
 
   it("a conta já ligada entra pelo Google mesmo depois de o e-mail mudar no Google", async () => {
     const ligada = await criarConta({ googleId: "google-ana" });
-    expect(await contaDoGoogle(perfil({ email: "ana.nova@gmail.com" }))).toEqual({ tipo: "entrou", usuarioId: ligada.id });
+    expect(await contaDoGoogle(perfil({ email: "fulana.nova@example.com" }))).toEqual({ tipo: "entrou", usuarioId: ligada.id });
     expect(await db.usuario.count()).toBe(1);
   });
 
@@ -114,7 +114,7 @@ describe("contaDoGoogle", () => {
 
     expect(await contaDoGoogle(perfil())).toEqual({ tipo: "entrou", usuarioId: existente.id });
     expect(await conta(existente.id)).toMatchObject({
-      nome: "Ana de antes",
+      nome: "Fulana de antes",
       googleId: "google-ana",
       senhaHash: "scrypt$senha-antiga",
       emailConfirmadoEm: confirmadaEm,
@@ -187,9 +187,9 @@ function googleResponde(campos: Record<string, unknown> = {}) {
     aud: CLIENTE,
     exp: Math.floor(Date.now() / 1000) + 3600,
     sub: "google-ana",
-    email: "ana@gmail.com",
+    email: "fulana@example.com",
     email_verified: true,
-    name: "Ana Lúcia Santos",
+    name: "Fulana Exemplo Teste",
     ...campos,
   };
   const idToken = [parte({ alg: "RS256" }), parte(dados), "assinatura"].join(".");
@@ -254,7 +254,7 @@ describe("/api/google/retorno", () => {
     expect(cookie).toMatchObject({ httpOnly: true, sameSite: "lax", path: "/cadastrar/google", maxAge: 30 * 60 });
     expect(resposta.cookies.get("ndb_google")?.value).toBe("");
     expect(await lerCadastroGoogle(cookie.value)).toEqual({
-      perfil: { sub: "google-ana", email: "ana@gmail.com", emailVerificado: true, nome: "Ana Lúcia Santos" },
+      perfil: { sub: "google-ana", email: "fulana@example.com", emailVerificado: true, nome: "Fulana Exemplo Teste" },
       destino: "/indicar",
     });
     expect(await db.usuario.count()).toBe(0);
@@ -334,8 +334,8 @@ describe("cadastro pelo Google esperando o telefone", () => {
   it("os vencidos são apagados quando outro é guardado", async () => {
     await guardarCadastroGoogle(perfil(), "/");
     await db.cadastroGoogle.updateMany({ data: { expiraEm: new Date(Date.now() - 1000) } });
-    await guardarCadastroGoogle(perfil({ sub: "google-bia", email: "bia@gmail.com" }), "/");
-    expect((await db.cadastroGoogle.findMany()).map((c) => c.email)).toEqual(["bia@gmail.com"]);
+    await guardarCadastroGoogle(perfil({ sub: "google-bia", email: "beltrana@example.com" }), "/");
+    expect((await db.cadastroGoogle.findMany()).map((c) => c.email)).toEqual(["beltrana@example.com"]);
   });
 
   it("token vazio ou desconhecido não acha nada", async () => {
@@ -357,8 +357,8 @@ describe("concluirCadastroGoogle", () => {
   it("com o telefone, cria a conta, abre a sessão, apaga o cadastro e vai ao destino", async () => {
     requisicao.cookies.set("ndb_google_cadastro", await guardarCadastroGoogle(perfil(), "/indicar"));
 
-    await expect(concluirCadastroGoogle({}, comTelefone("(11) 99148-8052"))).rejects.toThrow("redirecionado para /indicar");
-    const nova = await db.usuario.findUniqueOrThrow({ where: { email: "ana@gmail.com" } });
+    await expect(concluirCadastroGoogle({}, comTelefone("(11) 91234-5678"))).rejects.toThrow("redirecionado para /indicar");
+    const nova = await db.usuario.findUniqueOrThrow({ where: { email: "fulana@example.com" } });
     expect(nova).toMatchObject({ googleId: "google-ana", telefone: TELEFONE, senhaHash: null });
     expect(sessao.criarSessao).toHaveBeenCalledWith(nova.id);
     expect(await db.cadastroGoogle.count()).toBe(0);
@@ -368,14 +368,14 @@ describe("concluirCadastroGoogle", () => {
   it("com o telefone inválido, mostra o erro e mantém o cadastro", async () => {
     requisicao.cookies.set("ndb_google_cadastro", await guardarCadastroGoogle(perfil(), "/indicar"));
 
-    const resposta = await concluirCadastroGoogle({}, comTelefone("99148-8052"));
-    expect(resposta?.erros?.telefone).toBe("Digite o telefone com DDD (ex.: 11 99148-8052).");
+    const resposta = await concluirCadastroGoogle({}, comTelefone("91234-5678"));
+    expect(resposta?.erros?.telefone).toBe("Digite o telefone com DDD (ex.: 11 91234-5678).");
     expect(await db.usuario.count()).toBe(0);
     expect(await db.cadastroGoogle.count()).toBe(1);
   });
 
   it("sem cadastro guardado, volta para a página, que avisa que o prazo acabou", async () => {
-    await expect(concluirCadastroGoogle({}, comTelefone("(11) 99148-8052"))).rejects.toThrow("redirecionado para /cadastrar/google");
+    await expect(concluirCadastroGoogle({}, comTelefone("(11) 91234-5678"))).rejects.toThrow("redirecionado para /cadastrar/google");
     expect(await db.usuario.count()).toBe(0);
     expect(sessao.criarSessao).not.toHaveBeenCalled();
   });
@@ -384,7 +384,7 @@ describe("concluirCadastroGoogle", () => {
     requisicao.cookies.set("ndb_google_cadastro", await guardarCadastroGoogle(perfil(), "/"));
     await criarConta({ googleId: "google-outro" });
 
-    const resposta = await concluirCadastroGoogle({}, comTelefone("(11) 99148-8052"));
+    const resposta = await concluirCadastroGoogle({}, comTelefone("(11) 91234-5678"));
     expect(resposta?.erro).toBe("Este e-mail já está ligado a outra conta do Google. Entre com ela, com a senha ou com um link por e-mail.");
     expect(sessao.criarSessao).not.toHaveBeenCalled();
   });

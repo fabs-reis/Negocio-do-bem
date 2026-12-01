@@ -13,9 +13,9 @@ function idToken(campos: Record<string, unknown> = {}) {
     aud: CLIENTE,
     exp: AGORA / 1000 + 3600,
     sub: "1098765",
-    email: "Ana.Lucia@Gmail.com",
+    email: "Fulana.Teste@Example.com",
     email_verified: true,
-    name: "Ana Lúcia Santos",
+    name: "Fulana Exemplo Teste",
     ...campos,
   };
   return [parte({ alg: "RS256", typ: "JWT" }), parte(dados), "assinatura"].join(".");
@@ -29,9 +29,9 @@ describe("lerIdToken", () => {
   it("lê a conta, o e-mail em minúsculas e o nome", () => {
     expect(lerIdToken(idToken(), CLIENTE, AGORA)).toEqual({
       sub: "1098765",
-      email: "ana.lucia@gmail.com",
+      email: "fulana.teste@example.com",
       emailVerificado: true,
-      nome: "Ana Lúcia Santos",
+      nome: "Fulana Exemplo Teste",
     });
   });
 
@@ -46,8 +46,8 @@ describe("lerIdToken", () => {
   });
 
   it("sem nome, usa o primeiro nome; sem os dois, o começo do e-mail", () => {
-    expect(lerIdToken(idToken({ name: undefined, given_name: "Ana" }), CLIENTE, AGORA).nome).toBe("Ana");
-    expect(lerIdToken(idToken({ name: " ", given_name: undefined }), CLIENTE, AGORA).nome).toBe("ana.lucia");
+    expect(lerIdToken(idToken({ name: undefined, given_name: "Fulana" }), CLIENTE, AGORA).nome).toBe("Fulana");
+    expect(lerIdToken(idToken({ name: " ", given_name: undefined }), CLIENTE, AGORA).nome).toBe("fulana.teste");
   });
 
   it("corta o nome em 80 caracteres", () => {

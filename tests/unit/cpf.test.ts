@@ -3,9 +3,9 @@ import { cpfValido, limparCpf, mascararCpf, miolo } from "@/lib/cpf";
 
 describe("CPF", () => {
   it("valida os dígitos verificadores, com ou sem pontuação", () => {
-    expect(cpfValido("529.982.247-25")).toBe(true);
-    expect(cpfValido("52998224725")).toBe(true);
-    expect(cpfValido("529.982.247-26")).toBe(false);
+    expect(cpfValido("123.456.789-09")).toBe(true);
+    expect(cpfValido("12345678909")).toBe(true);
+    expect(cpfValido("123.456.789-10")).toBe(false);
     expect(cpfValido("123")).toBe(false);
   });
 
@@ -15,14 +15,14 @@ describe("CPF", () => {
   });
 
   it("mascara deixando só os 6 dígitos do meio, como a Receita mostra dos sócios", () => {
-    expect(mascararCpf("529.982.247-25")).toBe("***.982.247-**");
-    expect(limparCpf("***.982.247-**")).toBe("982247");
+    expect(mascararCpf("123.456.789-09")).toBe("***.456.789-**");
+    expect(limparCpf("***.456.789-**")).toBe("456789");
   });
 
   it("lê os 6 dígitos do meio dos dois formatos", () => {
-    expect(miolo("***.982.247-**")).toBe("982247");
-    expect(miolo("***982247**")).toBe("982247");
-    expect(miolo("52998224725")).toBeNull();
+    expect(miolo("***.456.789-**")).toBe("456789");
+    expect(miolo("***456789**")).toBe("456789");
+    expect(miolo("12345678909")).toBeNull();
     expect(miolo(null)).toBeNull();
   });
 });

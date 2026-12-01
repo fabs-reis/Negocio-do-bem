@@ -66,7 +66,7 @@ export const campoMapa = z
     return z.NEVER;
   });
 
-/** Número do Brasil com DDD: "(11) 99148-8052" ou "+55 11 99148-8052" vira "5511991488052". Null se não for um. */
+/** Número do Brasil com DDD: "(11) 91234-5678" ou "+55 11 91234-5678" vira "5511912345678". Null se não for um. */
 function numeroDoBrasil(valor: string): string | null {
   let digitos = valor.replace(/\D/g, "").replace(/^0+/, "");
   if (digitos.length === 10 || digitos.length === 11) digitos = `55${digitos}`;
@@ -74,7 +74,7 @@ function numeroDoBrasil(valor: string): string | null {
   return /^55[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(digitos) ? digitos : null;
 }
 
-/** WhatsApp opcional: aceita "(11) 99148-8052" ou "+55 11 99148-8052" e guarda só os dígitos, com o 55. */
+/** WhatsApp opcional: aceita "(11) 91234-5678" ou "+55 11 91234-5678" e guarda só os dígitos, com o 55. */
 export const campoWhatsapp = z
   .string()
   .trim()
@@ -83,7 +83,7 @@ export const campoWhatsapp = z
     if (!valor) return null;
     const digitos = numeroDoBrasil(valor);
     if (!digitos) {
-      ctx.addIssue({ code: "custom", message: "Digite o número com DDD (ex.: 11 99148-8052)." });
+      ctx.addIssue({ code: "custom", message: "Digite o número com DDD (ex.: 11 91234-5678)." });
       return z.NEVER;
     }
     return digitos;
@@ -102,7 +102,7 @@ export const campoTelefone = z
     if (!digitos) {
       ctx.addIssue({
         code: "custom",
-        message: valor ? "Digite o telefone com DDD (ex.: 11 99148-8052)." : "Informe seu telefone com DDD.",
+        message: valor ? "Digite o telefone com DDD (ex.: 11 91234-5678)." : "Informe seu telefone com DDD.",
       });
       return z.NEVER;
     }

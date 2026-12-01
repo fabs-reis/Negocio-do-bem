@@ -75,11 +75,14 @@
     "wrangler": "4.158.0"
   },
   "overrides": {
+    "effect": "^3.22.1",
+    "typescript-eslint": "8.74.0",
+    "cross-spawn": "^7.1.2",
     "@opennextjs/cloudflare": {
-      "glob": "14.0.3"
+      "glob": "14.0.6"
     },
     "@node-minify/core": {
-      "glob": "14.0.3"
+      "glob": "14.0.6"
     }
   },
   "engines": {

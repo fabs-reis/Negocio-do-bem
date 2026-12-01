@@ -114,7 +114,7 @@ export function CandidaturaPorEtapas({ vagaId, titulo, empresa, contaNome, conta
           </Campo>
           <div className="grid gap-4 sm:grid-cols-2">
             <Campo id="whatsapp" rotulo="WhatsApp (opcional)" erro={erro("whatsapp")}>
-              <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" defaultValue={valor("whatsapp")} placeholder="(11) 99148-8052" className="campo" />
+              <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" defaultValue={valor("whatsapp")} placeholder="(11) 91234-5678" className="campo" />
             </Campo>
             <Campo id="cidade" rotulo="Cidade (opcional)" erro={erro("cidade")}>
               <input id="cidade" name="cidade" autoComplete="address-level2" defaultValue={valor("cidade")} maxLength={80} className="campo" />

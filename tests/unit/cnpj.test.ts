@@ -78,7 +78,7 @@ describe("consultarCnpj: projeção e contrato, sem simular persistência", () =
       municipio: " São Luís ",
       uf: " MA ",
       qsa: [
-        { nome_socio: "  Dora Dona  ", qualificacao_socio: " Sócia-Administradora ", cnpj_cpf_do_socio: " ***982247** " },
+        { nome_socio: "  Dora Dona  ", qualificacao_socio: " Sócia-Administradora ", cnpj_cpf_do_socio: " ***456789** " },
         { nome_socio: "   ", qualificacao_socio: "Ignorado" },
       ],
       ddd_telefone_1: " 8133334444 ",
@@ -92,7 +92,7 @@ describe("consultarCnpj: projeção e contrato, sem simular persistência", () =
       situacao: "ATIVA",
       municipio: "São Luís",
       uf: "MA",
-      socios: [{ nome: "Dora Dona", qualificacao: "Sócia-Administradora", cpfMascarado: "***982247**" }],
+      socios: [{ nome: "Dora Dona", qualificacao: "Sócia-Administradora", cpfMascarado: "***456789**" }],
       telefone: "8133334444",
       email: "contato@bem.com.br",
     });

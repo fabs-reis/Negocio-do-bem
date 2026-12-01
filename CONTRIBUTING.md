@@ -14,6 +14,8 @@ Que bom que você quer ajudar o Negócio do Bem! Correção de bug, melhoria de 
 
 Siga o passo a passo de [Rodando localmente](README.md#rodando-localmente) no README. O seed cria negócios e contas de exemplo, todos fictícios.
 
+**Credenciais de desenvolvimento:** o usuário e a senha `postgres:postgres` em `docker-compose.yml` e no `localConnectionString` de `wrangler.jsonc` são só para o banco local de desenvolvimento e de testes. Não use essas credenciais em produção nem em nenhum ambiente exposto à internet.
+
 ## Regras do código
 
 - Código, rotas e textos em português (pt-BR), com os nomes já usados no projeto (`empresa`, `reivindicacao`, `depoimento`, `causas`).

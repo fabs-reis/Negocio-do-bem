@@ -242,10 +242,10 @@ describe("o nome e o CPF informados contra a ficha da Receita", () => {
     razaoSocial,
     socios: socios.map((socio) => ({ ...socio, qualificacao: null })),
   });
-  const informado = { nomeCompleto: "Dora Dona da Silva", cpfMascarado: "***.982.247-**" };
+  const informado = { nomeCompleto: "Dora Dona da Silva", cpfMascarado: "***.456.789-**" };
 
   it("o CPF bate quando os 6 dígitos do meio são os de um sócio, e o nome, com o mesmo sócio", () => {
-    const resultado = conferirIdentidade(ficha("X LTDA", [{ nome: "DORA DONA DA SILVA", cpfMascarado: "***982247**" }]), informado);
+    const resultado = conferirIdentidade(ficha("X LTDA", [{ nome: "DORA DONA DA SILVA", cpfMascarado: "***456789**" }]), informado);
     expect(resultado).toEqual({ nomeBate: "DORA DONA DA SILVA", cpfBate: true });
   });
 
@@ -255,12 +255,12 @@ describe("o nome e o CPF informados contra a ficha da Receita", () => {
   });
 
   it("no MEI, o CPF vem na razão social", () => {
-    const resultado = conferirIdentidade(ficha("DORA DONA DA SILVA 52998224725", []), informado);
-    expect(resultado).toEqual({ nomeBate: "DORA DONA DA SILVA 52998224725", cpfBate: true });
+    const resultado = conferirIdentidade(ficha("DORA DONA DA SILVA 12345678909", []), informado);
+    expect(resultado).toEqual({ nomeBate: "DORA DONA DA SILVA 12345678909", cpfBate: true });
   });
 
   it("sem CPF informado (pedido antigo), nada bate", () => {
-    const resultado = conferirIdentidade(ficha("X LTDA", [{ nome: "DORA DONA", cpfMascarado: "***982247**" }]), { nomeCompleto: null, cpfMascarado: null });
+    const resultado = conferirIdentidade(ficha("X LTDA", [{ nome: "DORA DONA", cpfMascarado: "***456789**" }]), { nomeCompleto: null, cpfMascarado: null });
     expect(resultado).toEqual({ nomeBate: null, cpfBate: false });
   });
 });
@@ -273,7 +273,7 @@ describe("o dono pede a verificação com o CNPJ", () => {
         empresaId,
         cnpj,
         nomeCompleto: "Dora Dona da Silva",
-        cpf: "529.982.247-25",
+        cpf: "123.456.789-09",
         consentimento: "sim",
         documentos: [documento()],
         ...extras,
@@ -294,8 +294,8 @@ describe("o dono pede a verificação com o CNPJ", () => {
     expect(await pedir()).toBe("/painel/padaria.flor/clube?aviso=clube_pedido_enviado#verificar");
     expect(await liberacao()).toMatchObject({ cnpj: CNPJ, status: "pendente", decididoPorId: null, motivo: null });
     // Só o nome e o CPF mascarado ficam guardados; o CPF inteiro não aparece em lugar nenhum.
-    expect(await liberacao()).toMatchObject({ nomeCompleto: "Dora Dona da Silva", cpfMascarado: "***.982.247-**" });
-    expect(JSON.stringify([await liberacao(), await auditoria()])).not.toMatch(/52998224725|529\.982\.247-25/);
+    expect(await liberacao()).toMatchObject({ nomeCompleto: "Dora Dona da Silva", cpfMascarado: "***.456.789-**" });
+    expect(JSON.stringify([await liberacao(), await auditoria()])).not.toMatch(/12345678909|529\.982\.247-25/);
     expect(await auditoria()).toMatchObject([
       { acao: "clube.pedido", usuarioId: dona.id, detalhes: "@padaria.flor · CNPJ 11.222.333/0001-81" },
     ]);
@@ -307,7 +307,7 @@ describe("o dono pede a verificação com o CNPJ", () => {
     const fetch = receitaCom("ATIVA");
 
     expect(await pedir(undefined, { nomeCompleto: "Dora" })).toBe("erro:Escreva o seu nome completo, como no documento.");
-    expect(await pedir(undefined, { cpf: "529.982.247-26" })).toBe("erro:CPF inválido. Confira os números.");
+    expect(await pedir(undefined, { cpf: "123.456.789-10" })).toBe("erro:CPF inválido. Confira os números.");
     expect(await pedir(undefined, { cpf: "111.111.111-11" })).toBe("erro:CPF inválido. Confira os números.");
     expect(await pedir(undefined, { consentimento: "" })).toBe(
       "erro:Marque a autorização para a moderação usar o seu nome, o seu CPF e o seu documento na verificação.",
