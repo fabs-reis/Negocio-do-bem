@@ -103,7 +103,7 @@ describe("esquemaDaVaga", () => {
   it.each([
     ["link", "Mande o currículo em www.exemplo.com"],
     ["e-mail", "Escreva para rh@exemplo.com"],
-    ["telefone", "Ligue 11991488052"],
+    ["telefone", "Ligue 11912345678"],
     ["Pix", "Faça um pix antes"],
   ])("recusa %s no texto", (_nome, descricao) => {
     expect(esquemaDaVaga(HOJE).safeParse({ ...dadosValidos, descricao: `${descricao} para vaga de atendente.` }).success).toBe(false);

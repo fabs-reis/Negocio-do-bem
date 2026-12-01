@@ -79,28 +79,28 @@ describe("campoSite", () => {
 
 describe("campoWhatsapp", () => {
   it("guarda só os dígitos, com o 55 do Brasil", () => {
-    expect(campoWhatsapp.parse("(11) 99148-8052")).toBe("5511991488052");
-    expect(campoWhatsapp.parse("+55 11 99148-8052")).toBe("5511991488052");
-    expect(campoWhatsapp.parse("011 99148 8052")).toBe("5511991488052");
+    expect(campoWhatsapp.parse("(11) 91234-5678")).toBe("5511912345678");
+    expect(campoWhatsapp.parse("+55 11 91234-5678")).toBe("5511912345678");
+    expect(campoWhatsapp.parse("011 91234 5678")).toBe("5511912345678");
     expect(campoWhatsapp.parse("(21) 3456-7890")).toBe("552134567890");
     expect(campoWhatsapp.parse("")).toBeNull();
   });
 
   it("recusa número sem DDD ou estrangeiro", () => {
-    expect(campoWhatsapp.safeParse("99148-8052").success).toBe(false);
+    expect(campoWhatsapp.safeParse("91234-5678").success).toBe(false);
     expect(campoWhatsapp.safeParse("+1 415 555 0100").success).toBe(false);
   });
 
   it("formata para exibir", () => {
-    expect(formatarTelefone("5511991488052")).toBe("(11) 99148-8052");
+    expect(formatarTelefone("5511912345678")).toBe("(11) 91234-5678");
     expect(formatarTelefone("552134567890")).toBe("(21) 3456-7890");
   });
 });
 
 describe("campoTelefone", () => {
   it("guarda como o WhatsApp: só os dígitos, com o 55 do Brasil", () => {
-    expect(campoTelefone.parse("(11) 99148-8052")).toBe("5511991488052");
-    expect(campoTelefone.parse(" +55 11 99148-8052 ")).toBe("5511991488052");
+    expect(campoTelefone.parse("(11) 91234-5678")).toBe("5511912345678");
+    expect(campoTelefone.parse(" +55 11 91234-5678 ")).toBe("5511912345678");
     expect(campoTelefone.parse("(21) 3456-7890")).toBe("552134567890");
   });
 
@@ -110,7 +110,7 @@ describe("campoTelefone", () => {
     expect(resultado.error?.issues[0]?.message).toBe("Informe seu telefone com DDD.");
   });
 
-  it.each(["99148-8052", "+1 415 555 0100", "(11) 1234-5678", "(01) 99148-8052", "1".repeat(31)])("recusa %j", (valor) => {
+  it.each(["91234-5678", "+1 415 555 0100", "(11) 1234-5678", "(01) 91234-5678", "1".repeat(31)])("recusa %j", (valor) => {
     expect(campoTelefone.safeParse(valor).success).toBe(false);
   });
 });

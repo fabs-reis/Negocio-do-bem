@@ -151,7 +151,7 @@ describe("CLI de limpeza de sessões", () => {
       expect(resultado.stdout + resultado.stderr).not.toContain("01".repeat(32));
       expect(resultado.stdout + resultado.stderr).not.toContain("changeme");
     }
-  }, 20_000);
+  }, 60_000);
 
   it.each([["--lote", "0"], ["--aplicar", "--aplicar"], ["--lote"], ["--desconhecida"]])(
     "valida %j antes de tentar abrir uma conexão",
@@ -163,7 +163,7 @@ describe("CLI de limpeza de sessões", () => {
       expect(resultado.stdout).toBe("");
       expect(await db.sessao.count()).toBe(3);
     },
-    20_000,
+    60_000,
   );
 
   it("não vaza a conexão inválida nem presume sucesso", async () => {

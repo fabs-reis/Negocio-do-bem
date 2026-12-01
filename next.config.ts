@@ -10,6 +10,10 @@ const SCRIPT_DO_CLOUDFLARE = "https://static.cloudflareinsights.com";
 const ENVIOS_DO_CLOUDFLARE = "https://cloudflareinsights.com";
 const dominioFotos = process.env.NEXT_PUBLIC_R2_PUBLIC_URL ? ` ${new URL(process.env.NEXT_PUBLIC_R2_PUBLIC_URL).origin}` : "";
 
+// 'unsafe-inline' em script-src é um risco aceito (ver docs/como-foi-feito.md, seção 9).
+// Sem ele, o Next não hidrata: os scripts inline do Next e o de tema são bloqueados. Um hash
+// só para o tema não basta. Nonce com hashes foi testado só localmente, e exige um proxy
+// que gera o nonce por requisição. Antes de trocar, valide no Cloudflare.
 const politicaDeConteudo = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${SCRIPT_DO_CLOUDFLARE}${desenvolvimento ? " 'unsafe-eval'" : ""}`,
@@ -27,6 +31,7 @@ const politicaDeConteudo = [
 
 const cabecalhosDeSeguranca = [
   { key: "Content-Security-Policy", value: politicaDeConteudo },
+  // Sem preload.
   { key: "Strict-Transport-Security", value: "max-age=63072000" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },

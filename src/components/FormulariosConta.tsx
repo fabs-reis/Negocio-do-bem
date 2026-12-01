@@ -29,7 +29,7 @@ function CampoTelefone({ valor, erro }: { valor: string; erro?: string }) {
       <label htmlFor="telefone" className="rotulo">
         Telefone
       </label>
-      <input id="telefone" name="telefone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={30} placeholder="(11) 99148-8052" defaultValue={valor} className="campo" aria-invalid={!!erro} />
+      <input id="telefone" name="telefone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={30} placeholder="(11) 91234-5678" defaultValue={valor} className="campo" aria-invalid={!!erro} />
       {erro ? <p className="erro-campo">{erro}</p> : <p className="ajuda">Com DDD. Só para avisos sobre a sua conta e o seu negócio.</p>}
     </div>
   );

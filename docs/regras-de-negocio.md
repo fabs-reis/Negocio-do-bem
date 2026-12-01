@@ -68,7 +68,7 @@ Código: `src/acoes/conta.ts`, `src/lib/auth/`.
 - **Cadastro** (`/cadastrar`):
   - nome de 2 a 80 caracteres;
   - e-mail válido de até 200 caracteres, guardado em minúsculas;
-  - telefone obrigatório, do Brasil, com DDD: celular (9 e mais 8 dígitos) ou fixo (começa com 2 a 5). Aceita "(11) 99148-8052" ou "+55 11 99148-8052" e guarda só os dígitos, com o 55 (`5511991488052`), como o WhatsApp do negócio. Serve só para avisos sobre a conta e o negócio da pessoa, e o campo diz isso;
+  - telefone obrigatório, do Brasil, com DDD: celular (9 e mais 8 dígitos) ou fixo (começa com 2 a 5). Aceita "(11) 91234-5678" ou "+55 11 91234-5678" e guarda só os dígitos, com o 55 (`5511912345678`), como o WhatsApp do negócio. Serve só para avisos sobre a conta e o negócio da pessoa, e o campo diz isso;
   - senha de 8 a 200 caracteres.
 - **Contas sem telefone:** as criadas antes do telefone ser obrigatório ([#191](https://github.com/fabs-reis/Negocio-do-bem/issues/191)) continuam sem ele e funcionam igual. Ninguém é obrigado a informar depois.
 - **Um e-mail, uma conta.** O cadastro avisa quando o e-mail já existe ("Que tal entrar?"). Dois envios ao mesmo tempo com o mesmo e-mail criam uma conta só: o outro recebe o mesmo aviso, sem sessão.
@@ -337,8 +337,8 @@ Validação: `src/acoes/empresas.ts` e `src/lib/formulario.ts`.
 
 **Regras do WhatsApp e dos telefones:**
 
-- Aceita `(11) 99148-8052`, `11 99148-8052`, `+55 11 99148-8052`, com ou sem zero na frente.
-- Guarda **só os dígitos, com o 55 do Brasil** (`5511991488052`).
+- Aceita `(11) 91234-5678`, `11 91234-5678`, `+55 11 91234-5678`, com ou sem zero na frente.
+- Guarda **só os dígitos, com o 55 do Brasil** (`5511912345678`).
 - O DDD não pode ter zero.
 - Depois do DDD vem um celular (9 e mais 8 dígitos) ou um fixo (começa com 2, 3, 4 ou 5 e tem 8 dígitos).
 - Números estrangeiros são recusados.

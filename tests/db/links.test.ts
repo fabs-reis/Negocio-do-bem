@@ -14,7 +14,7 @@ async function limparBanco() {
 }
 
 async function criarConta(email = "ana@exemplo.com") {
-  return db.usuario.create({ data: { nome: "Ana Lúcia Santos", email, senhaHash: "x" }, select: { id: true, nome: true, email: true } });
+  return db.usuario.create({ data: { nome: "Fulana Exemplo Teste", email, senhaHash: "x" }, select: { id: true, nome: true, email: true } });
 }
 
 const confirmadoEm = async (id: string) => (await db.usuario.findUniqueOrThrow({ where: { id } })).emailConfirmadoEm;
@@ -163,7 +163,7 @@ describe("envio do link", () => {
     expect(enviados()).toHaveLength(1);
     expect(enviados()[0]).toMatchObject({ para: "ana@exemplo.com", assunto: "Confirme seu e-mail no Negócio do Bem" });
     expect(enviados()[0]!.texto).toContain(`${ENDERECO_DO_SITE}/api/link?t=abc`);
-    expect(enviados()[0]!.texto).toContain("Olá, Ana!");
+    expect(enviados()[0]!.texto).toContain("Olá, Fulana!");
   });
 
   it("o e-mail de entrar diz quanto tempo o link vale", async () => {

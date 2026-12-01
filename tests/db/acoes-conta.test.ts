@@ -71,7 +71,7 @@ function formulario(email: string, senhaDigitada = SENHA_ERRADA) {
   const dados = new FormData();
   dados.set("nome", "Pessoa de teste");
   dados.set("email", email);
-  dados.set("telefone", "(11) 99148-8052");
+  dados.set("telefone", "(11) 91234-5678");
   dados.set("senha", senhaDigitada);
   return dados;
 }
@@ -471,12 +471,12 @@ describe("telefone no cadastro", () => {
   it("guarda o telefone com o 55 do Brasil", async () => {
     contexto.cabecalhos = { "cf-connecting-ip": "203.0.113.7" };
     await expect(cadastrar({}, formulario("nova@exemplo.com", SENHA_CERTA))).rejects.toThrow("redirecionado");
-    expect((await db.usuario.findUniqueOrThrow({ where: { email: "nova@exemplo.com" } })).telefone).toBe("5511991488052");
+    expect((await db.usuario.findUniqueOrThrow({ where: { email: "nova@exemplo.com" } })).telefone).toBe("5511912345678");
   });
 
   it.each([
     ["sem telefone", "", "Informe seu telefone com DDD."],
-    ["com telefone sem DDD", "99148-8052", "Digite o telefone com DDD (ex.: 11 99148-8052)."],
+    ["com telefone sem DDD", "91234-5678", "Digite o telefone com DDD (ex.: 11 91234-5678)."],
   ])("%s, não cria a conta e mostra o erro no campo", async (_caso, telefone, mensagem) => {
     contexto.cabecalhos = { "cf-connecting-ip": "203.0.113.7" };
     const dados = formulario("nova@exemplo.com", SENHA_CERTA);

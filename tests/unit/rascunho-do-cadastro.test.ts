@@ -27,9 +27,9 @@ describe("contatoDoRascunho", () => {
       emailContato: "contato@padaria.com",
       whatsapp: "(11) 3333-4444",
       emailDoDono: "  maria@email.com ",
-      telefoneDoDono: "(11) 99148-8052",
+      telefoneDoDono: "(11) 91234-5678",
     });
-    expect(contatoDoRascunho(rascunho)).toEqual({ email: "maria@email.com", telefone: "(11) 99148-8052" });
+    expect(contatoDoRascunho(rascunho)).toEqual({ email: "maria@email.com", telefone: "(11) 91234-5678" });
   });
 
   it("o nome do negócio e os contatos dele não viram dados da conta", () => {
@@ -38,11 +38,11 @@ describe("contatoDoRascunho", () => {
   });
 
   it("só com um dos dois, o outro fica vazio", () => {
-    expect(contatoDoRascunho(lerRascunho({ souDono: "sim", telefoneDoDono: "11 99148-8052" }))).toEqual({ email: "", telefone: "11 99148-8052" });
+    expect(contatoDoRascunho(lerRascunho({ souDono: "sim", telefoneDoDono: "11 91234-5678" }))).toEqual({ email: "", telefone: "11 91234-5678" });
   });
 
   it("quem só indicou não deu contato", () => {
-    const rascunho = lerRascunho({ souDono: "", emailDoDono: "maria@email.com", telefoneDoDono: "(11) 99148-8052" });
+    const rascunho = lerRascunho({ souDono: "", emailDoDono: "maria@email.com", telefoneDoDono: "(11) 91234-5678" });
     expect(contatoDoRascunho(rascunho)).toEqual({ email: "", telefone: "" });
   });
 

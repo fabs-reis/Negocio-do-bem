@@ -101,7 +101,7 @@ export function FormTalento({ salvo }: { salvo: TalentoSalvo }) {
             <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={valor("email")} className="campo" />
           </Campo>
           <Campo id="whatsapp" rotulo="WhatsApp (opcional)" erro={erro("whatsapp")}>
-            <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" defaultValue={valor("whatsapp")} placeholder="(11) 99148-8052" className="campo" />
+            <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" defaultValue={valor("whatsapp")} placeholder="(11) 91234-5678" className="campo" />
           </Campo>
         </div>
         <Campo id="link" rotulo="LinkedIn, portfólio ou currículo online (opcional)" erro={erro("link")}>
