@@ -72,7 +72,7 @@
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.0",
-    "wrangler": "4.158.0"
+    "wrangler": "4.172.1"
   },
   "overrides": {
     "@opennextjs/cloudflare": {
