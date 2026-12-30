@@ -35,6 +35,8 @@ const cabecalhosDeSeguranca = [
 ];
 
 const nextConfig: NextConfig = {
+  // Build para o servidor próprio (Docker): só o necessário para rodar com `node server.js`.
+  output: "standalone",
   // pg carrega pg-cloudflare por require dinâmico; inclua a implementação
   // Workerd no trace do Next para o bundle OpenNext poder resolvê-la.
   outputFileTracingIncludes: {

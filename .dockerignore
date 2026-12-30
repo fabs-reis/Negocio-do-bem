@@ -1,0 +1,15 @@
+node_modules
+.next
+.open-next
+.wrangler
+.git
+.github
+coverage
+.env*
+!.env.example
+.documentos-privados
+public/enviados
+fotos-manuais
+prints
+tests
+docs

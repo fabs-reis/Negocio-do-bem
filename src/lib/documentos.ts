@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { bucketS3 } from "@/lib/r2-s3";
 
 // Documentos de identidade (RG ou CNH) da verificação do negócio (#293). Ficam num bucket R2
 // PRIVADO (binding DOCUMENTOS), sem domínio público: só a rota da moderação os lê. Nunca no
@@ -41,6 +42,9 @@ const usaBucket = () => !process.env.DOCUMENTOS_PASTA && Boolean(process.env.NEX
 const pastaLocal = () => process.env.DOCUMENTOS_PASTA ?? path.join(process.cwd(), ".documentos-privados");
 
 function bucket(): BucketDeDocumentos {
+  // Servidor próprio: R2 pela API S3. No Worker: o binding DOCUMENTOS.
+  const s3 = bucketS3("DOCUMENTOS");
+  if (s3) return s3;
   const conectado = (getCloudflareContext().env as unknown as { DOCUMENTOS?: BucketDeDocumentos }).DOCUMENTOS;
   if (!conectado) throw new Error("O bucket R2 DOCUMENTOS não está conectado a este Worker.");
   return conectado;

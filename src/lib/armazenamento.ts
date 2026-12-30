@@ -8,6 +8,7 @@ import { descartarFotos, objetoDaFoto, type ResultadoDescarte } from "@/lib/cicl
 import { db } from "@/lib/db";
 import { TAMANHO_MAXIMO_FOTO, type TipoDeFoto } from "@/lib/fotos";
 import { identidadeDaFoto } from "@/lib/fotos-historias";
+import { bucketS3 } from "@/lib/r2-s3";
 
 // Em produção, UPLOADS é um binding R2 e NEXT_PUBLIC_R2_PUBLIC_URL é o domínio
 // público conectado ao bucket. Em desenvolvimento, as fotos ficam no disco.
@@ -23,6 +24,9 @@ type BucketDeUploads = {
 };
 
 function bucketDeUploads(): BucketDeUploads | undefined {
+  // Servidor próprio: R2 pela API S3. No Worker: o binding UPLOADS.
+  const s3 = bucketS3("UPLOADS");
+  if (s3) return s3;
   return (getCloudflareContext().env as unknown as { UPLOADS?: BucketDeUploads }).UPLOADS;
 }
 
